@@ -72,6 +72,7 @@ Languages: English by default. Watches set to Vietnamese show Vietnamese labels.
 | [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Both APKs + Windows/macOS/Linux installers |
 | [rotate-screen-v3.3.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.3.apk) | Rotate Screen only, for manual `adb install` |
 | [compass-v2.0.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v2.0.apk) | Compass only |
+| [restore-samsung-pay.bat](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/installer/restore-samsung-pay.bat) | Windows: put Samsung Pay back (needs `adb`; easiest from the installer folder) |
 | [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
 
 ### Optional: remove Samsung Pay
@@ -82,9 +83,11 @@ Pay closes again. Removing Samsung Pay makes the rotation instant.
 
 - The installer removes it **for your user only**
   (`pm uninstall -k --user 0`). The system copy stays on the watch.
-- To undo, run `restore-samsung-pay.bat` / `restore-samsung-pay.sh`
-  (with the quick installer it's in `%LOCALAPPDATA%\GalaxyWatch-RotateScreen\GalaxyWatch-RotateScreen`)
-  (`cmd package install-existing`).
+- To undo, run **`restore-samsung-pay.bat`** (Windows) or `bash restore-samsung-pay.sh`
+  (macOS/Linux). It uses `cmd package install-existing`.
+  - Zip package: the script is next to `install.bat`.
+  - Quick installer: open `%LOCALAPPDATA%\GalaxyWatch-RotateScreen\GalaxyWatch-RotateScreen`
+    (paste that path into the Explorer address bar) and double-click `restore-samsung-pay.bat`.
 - **Google Wallet is not touched.** If you pay with Samsung Pay on the watch, skip this step.
 
 ### Install manually

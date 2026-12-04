@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 title Galaxy Watch - restore Samsung Pay
-set "PATH=%~dp0platform-tools;%~dp0;%PATH%"
+set "PATH=%~dp0platform-tools;%~dp0..\platform-tools;%~dp0;%PATH%"
 where adb >nul 2>&1 || (echo [!] adb not found - see README.txt & pause & exit /b 1)
 
 echo On the watch: Developer options ^> Wireless debugging ON.

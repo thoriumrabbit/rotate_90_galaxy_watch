@@ -4,7 +4,7 @@ cd /d "%~dp0"
 title Galaxy Watch - Rotate Screen installer
 
 rem ---- find adb: next to this script, in .\platform-tools, or on PATH ----
-set "PATH=%~dp0platform-tools;%~dp0;%PATH%"
+set "PATH=%~dp0platform-tools;%~dp0..\platform-tools;%~dp0;%PATH%"
 where adb >nul 2>&1
 if errorlevel 1 (
   echo [!] adb was not found.
@@ -107,6 +107,9 @@ echo  DONE. On the watch:
 echo   - Hold the BOTTOM button ~0.5 s  = rotate 90 deg / rotate back
 echo   - Or add the tile: swipe left on the watch face ^> + ^> "Rotate Screen"
 echo   - Turn OFF Wireless debugging now to save battery
+echo.
+echo  Undo the Samsung Pay step any time with restore-samsung-pay.bat in:
+echo    %~dp0
 echo ================================================================
 pause
 exit /b 0
