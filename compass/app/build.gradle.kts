@@ -9,9 +9,9 @@ android {
         applicationId = "com.hung.compass"
         minSdk = 30
         targetSdk = 34
-        versionCode = 10
+        versionCode = 11
         resourceConfigurations += listOf("vi", "en")
-        versionName = "1.9"
+        versionName = "2.0"
     }
     // Official releases are signed with the author's key (keystore/release.keystore),
     // which is NOT in this repo. Without it, Gradle falls back to your local debug key,
@@ -43,9 +43,4 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-}
-dependencies {
-    implementation("androidx.wear.tiles:tiles:1.4.1")
-    implementation("androidx.wear.protolayout:protolayout:1.2.1")
-    implementation("com.google.guava:guava:33.3.1-android")
 }

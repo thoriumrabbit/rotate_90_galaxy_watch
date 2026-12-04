@@ -4,7 +4,7 @@ Rotate your Wear OS watch screen 90° with a long-press of the bottom button –
 made for reading **Google Maps on the watch while driving**, when your wrist is
 on the steering wheel and the screen is sideways.
 
-Plus an optional **Compass** app with a tile.
+Plus an optional **Compass** app.
 
 > Tested on a **Galaxy Watch4 Classic**. Needs Wear OS 3 or newer (API 30+).
 > Installed by sideloading over Wi-Fi with `adb`. No phone app, no root.
@@ -19,8 +19,9 @@ Plus an optional **Compass** app with a tile.
   low-power chip and can't rotate). After **30 minutes** the screen is allowed to
   turn off again, so a forgotten rotation won't keep the display on forever.
 
-**Compass** (`com.hung.compass`, v1.9, optional)
-- A simple compass app and tile.
+**Compass** (`com.hung.compass`, v2.0, optional)
+- A simple compass with an incline / bubble-level mode (tap the centre to switch).
+  It stays correct while the screen is rotated.
 
 Languages: English by default. Watches set to Vietnamese show Vietnamese labels.
 
@@ -70,7 +71,7 @@ Languages: English by default. Watches set to Vietnamese show Vietnamese labels.
 | [**quick-install.bat**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/quick-install.bat) | Windows one-file installer (downloads everything itself) |
 | [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Both APKs + Windows/macOS/Linux installers |
 | [rotate-screen-v3.3.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.3.apk) | Rotate Screen only, for manual `adb install` |
-| [compass-v1.9.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.9.apk) | Compass only |
+| [compass-v2.0.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v2.0.apk) | Compass only |
 | [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
 
 ### Optional: remove Samsung Pay

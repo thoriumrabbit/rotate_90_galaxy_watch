@@ -2,11 +2,7 @@ package com.hung.compass
 
 import android.content.Context
 import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import android.os.Handler
-import android.os.Looper
 import android.provider.Settings
 import android.view.Surface
 import kotlin.math.roundToInt
@@ -59,28 +55,4 @@ object Heading {
     fun sensor(sm: SensorManager): Sensor? =
         sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
             ?: sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
-
-    /** One quick reading (for the tile / complication). Calls back with null on timeout. */
-    fun oneShot(ctx: Context, timeoutMs: Long = 900, cb: (Reading?) -> Unit) {
-        val app = ctx.applicationContext
-        val sm = app.getSystemService(SensorManager::class.java)
-        val s = sm?.let { sensor(it) }
-        if (sm == null || s == null) { cb(null); return }
-        val h = Handler(Looper.getMainLooper())
-        var done = false
-        var n = 0
-        val l = object : SensorEventListener {
-            override fun onSensorChanged(e: SensorEvent) {
-                if (done || ++n < 4) return // skip the first few samples so the reading settles
-                done = true
-                sm.unregisterListener(this)
-                cb(compute(e.values, displayRotation(app)))
-            }
-            override fun onAccuracyChanged(x: Sensor?, a: Int) {}
-        }
-        sm.registerListener(l, s, SensorManager.SENSOR_DELAY_GAME, h)
-        h.postDelayed({
-            if (!done) { done = true; sm.unregisterListener(l); cb(null) }
-        }, timeoutMs)
-    }
 }

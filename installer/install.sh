@@ -58,7 +58,7 @@ if ask_yn "      Remove Samsung Pay?"; then
   done
 fi
 
-echo; echo "[3/3] OPTIONAL - Compass app + tile."
+echo; echo "[3/3] OPTIONAL - Compass app."
 if ask_yn "      Install Compass?"; then
   "${A[@]}" install -r apk/compass.apk || fail "install compass.apk"
   echo "      OK"

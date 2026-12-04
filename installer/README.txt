@@ -5,7 +5,7 @@ while driving and you want to read Google Maps the right way up.
 
 What's inside
   apk/rotate-screen.apk     Rotate Screen app + tiles (v3.3)   - required
-  apk/compass.apk           Compass app + tile (v1.9)          - optional
+  apk/compass.apk           Compass app (v2.0)                 - optional
   install.bat               Installer for Windows
   install.sh                Installer for macOS / Linux
   restore-samsung-pay.*     Puts Samsung Pay back if you removed it

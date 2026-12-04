@@ -94,7 +94,7 @@ if not defined FOUND echo       Samsung Pay not found ^(already removed?^)
 echo.
 
 rem ================================================================
-echo [3/3] OPTIONAL - Compass app + tile.
+echo [3/3] OPTIONAL - Compass app.
 choice /c YN /n /m "      Install Compass? [Y/N]: "
 if errorlevel 2 goto :done
 adb %DEV% install -r "apk\compass.apk" || goto :fail
