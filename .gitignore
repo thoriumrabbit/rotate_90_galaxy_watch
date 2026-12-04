@@ -19,6 +19,8 @@ captures/
 *.aab
 *.zip
 installer/apk/
+!download/*.apk
+!download/*.zip
 installer/platform-tools/
 installer/samsung-pay-removed.txt
 

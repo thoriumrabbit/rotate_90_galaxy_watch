@@ -25,10 +25,19 @@ Plus an optional **Compass** app with a tile.
 > The on-watch labels are currently Vietnamese:
 > **“Xoay màn hình”** = Rotate Screen, **“La bàn”** = Compass.
 
+## Download
+
+| File | What |
+|---|---|
+| [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Everything: both APKs + Windows/macOS/Linux installers (recommended) |
+| [rotate-screen-v3.2.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.2.apk) | Rotate Screen only, for manual `adb install` |
+| [compass-v1.8.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.8.apk) | Compass only |
+| [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
+
 ## Install (easy way)
 
-1. Download **`GalaxyWatch-RotateScreen.zip`** from the
-   [latest release](../../releases/latest) and unzip it.
+1. Download **[`GalaxyWatch-RotateScreen.zip`](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip)** and unzip it.
+   It contains both APKs and the installers. No build needed.
 2. Get `adb`:
    - **Windows:** [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
      Unzip it so `platform-tools\adb.exe` sits next to `install.bat`.
@@ -85,7 +94,7 @@ The installer scripts handle that for you.
 No internet permission, no analytics, no data collection. Read the source in
 [`rotate-screen/`](rotate-screen) and [`compass/`](compass).
 
-Verify downloads against `SHA256SUMS.txt` in the release.
+Verify downloads against [`download/SHA256SUMS.txt`](download/SHA256SUMS.txt).
 
 ## Build from source
 
