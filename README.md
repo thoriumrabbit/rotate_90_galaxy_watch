@@ -1,0 +1,110 @@
+# Galaxy Watch – Rotate Screen
+
+Rotate your Wear OS watch screen 90° with a long-press of the bottom button –
+made for reading **Google Maps on the watch while driving**, when your wrist is
+on the steering wheel and the screen is sideways.
+
+Plus an optional **Compass** app with a tile.
+
+> Tested on a **Galaxy Watch4 Classic**. Needs Wear OS 3 or newer (API 30+).
+> Installed by sideloading over Wi-Fi with `adb`. No phone app, no root.
+
+## Features
+
+**Rotate Screen** (`com.hung.rotatetile`)
+- **Hold the bottom button ~0.5 s** → rotate 90° (short vibration). Hold again → back to normal.
+  A short press is still *Back*.
+- **Tiles** in three sizes (normal / small / large). Tap to toggle.
+- While rotated, the screen stays on, because Always-On Display is drawn by a
+  separate low-power chip and can't rotate. It returns to normal by itself after
+  **30 minutes**, so a forgotten rotation won't drain the battery.
+
+**Compass** (`com.hung.compass`, optional)
+- A simple compass app and tile.
+
+> The on-watch labels are currently Vietnamese:
+> **“Xoay màn hình”** = Rotate Screen, **“La bàn”** = Compass.
+
+## Install (easy way)
+
+1. Download **`GalaxyWatch-RotateScreen.zip`** from the
+   [latest release](../../releases/latest) and unzip it.
+2. Get `adb`:
+   - **Windows:** [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
+     Unzip it so `platform-tools\adb.exe` sits next to `install.bat`.
+   - **macOS:** `brew install android-platform-tools`
+   - **Linux:** `sudo apt install adb`
+3. On the watch:
+   - *Settings → About watch → Software information*: tap **Software version** 5×.
+   - *Settings → Developer options*: turn on **ADB debugging** and **Wireless debugging**.
+     The watch and the computer must be on the same Wi-Fi.
+4. Run **`install.bat`** (Windows) or **`bash install.sh`** (macOS/Linux) and follow the prompts:
+   - the first time, pair using *Pair new device* (IP:port + 6-digit code);
+   - type the IP:port shown on the *Wireless debugging* screen;
+   - choose the optional steps (Y/N).
+5. Turn **Wireless debugging off** when you're done.
+
+### Optional: remove Samsung Pay
+
+By default, holding the bottom button opens Samsung Pay. Rotate Screen works
+either way: if Samsung Pay is installed, it flashes open, the screen rotates and
+Pay closes again. Removing Samsung Pay makes the rotation instant.
+
+- The installer removes it **for your user only**
+  (`pm uninstall -k --user 0`). The system copy stays on the watch.
+- To undo, run `restore-samsung-pay.bat` / `restore-samsung-pay.sh`
+  (`cmd package install-existing`).
+- **Google Wallet is not touched.** If you pay with Samsung Pay on the watch, skip this step.
+
+### Install manually
+
+```sh
+adb pair <ip:pair-port>            # first time only
+adb connect <ip:port>
+adb install -r rotate-screen.apk
+adb shell appops set com.hung.rotatetile WRITE_SETTINGS allow
+adb shell settings put secure enabled_accessibility_services com.hung.rotatetile/com.hung.rotatetile.ButtonService
+adb shell settings put secure accessibility_enabled 1
+# optional
+adb install -r compass.apk
+adb shell pm uninstall -k --user 0 com.samsung.android.samsungpay.gear
+```
+
+The `enabled_accessibility_services` command above **replaces** the list. If you
+already use other accessibility services, append this one with `:` instead.
+The installer scripts handle that for you.
+
+## Permissions & privacy
+
+| What | Why |
+|---|---|
+| `WRITE_SETTINGS` | To change the system screen-rotation setting (`user_rotation`). |
+| Accessibility service *“Xoay bằng nút dưới”* | **Only** to see the long-press of the bottom button (`KEYCODE_STEM_PRIMARY`) and to notice when Samsung Pay opens, so it can close it. `canRetrieveWindowContent="false"`: it **cannot read anything on your screen**. Window events are limited to the Samsung Pay package. |
+| `WAKE_LOCK`, `VIBRATE` | Keep the screen on while rotated; haptic feedback. |
+
+No internet permission, no analytics, no data collection. Read the source in
+[`rotate-screen/`](rotate-screen) and [`compass/`](compass).
+
+Verify downloads against `SHA256SUMS.txt` in the release.
+
+## Build from source
+
+Each app is a standalone Gradle project (AGP 8.7, Kotlin 2.0, JDK 17).
+Open `rotate-screen/` or `compass/` in Android Studio and build the `release` variant.
+
+Your build is signed with **your own** debug key, so it can't be installed over
+the official release APK. Uninstall the official app first.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `failed to authenticate` / `unauthorized` | Pair again (*Pair new device*). |
+| `connection refused` | Same Wi-Fi? The port changes every time Wireless debugging is switched on. |
+| `more than one device` | Run `adb disconnect`, then try again. |
+| Holding the button does nothing | *Settings → Accessibility*: enable **“Xoay bằng nút dưới”**, or rerun the installer. |
+| Tile shows a “no permission” image | Rerun the installer (it re-grants `WRITE_SETTINGS`). |
+
+## License
+
+[MIT](LICENSE) © 2026 Lê Tuấn Hưng

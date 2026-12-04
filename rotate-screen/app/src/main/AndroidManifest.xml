@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Cấp một lần qua ADB: adb shell appops set com.hung.rotatetile WRITE_SETTINGS allow -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Xoay màn hình">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <!-- Tile: vuốt ngang từ mặt đồng hồ -->
+        <service
+            android:name=".RotateTileService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Xoay màn hình"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="androidx.wear.tiles.PREVIEW"
+                android:resource="@drawable/tile_preview" />
+        </service>
+
+        <!-- Tile nửa màn hình (2x1) - khai báo giống app Samsung trên One UI 8 Watch -->
+        <service
+            android:name=".RotateTileHalfService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Xoay màn hình (nhỏ)"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/tile_preview_half" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.LAYOUT_TYPE" android:value="2x1" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.TILE_IDENTIFIER" android:value="com.hung.rotatetile.RotateTile2x1" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_A" android:resource="@string/cat_tools" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_B" android:resource="@string/cat_tools" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_C" android:resource="@string/cat_basic" />
+        </service>
+
+        <!-- Tile lớn kiểu Samsung (2x2) -->
+        <service
+            android:name=".RotateTileSquareService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Xoay màn hình (lớn)"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/tile_preview_square" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.LAYOUT_TYPE" android:value="2x2" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.TILE_IDENTIFIER" android:value="com.hung.rotatetile.RotateTile2x2" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_A" android:resource="@string/cat_tools" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_B" android:resource="@string/cat_tools" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_C" android:resource="@string/cat_basic" />
+        </service>
+
+        <!-- Icon app: mở là toggle rồi tự đóng (gán được cho nhấn đúp phím Home) -->
+        <activity
+            android:name=".ToggleActivity"
+            android:label="Xoay màn hình"
+            android:icon="@mipmap/ic_launcher"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Ấn giữ nút dưới -> xoay -->
+        <service
+            android:name=".ButtonService"
+            android:exported="false"
+            android:label="Xoay bằng nút dưới"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/button_service" />
+        </service>
+    </application>
+</manifest>

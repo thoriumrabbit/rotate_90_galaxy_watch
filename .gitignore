@@ -1,0 +1,27 @@
+# signing keys - never commit
+*.keystore
+*.jks
+keystore/
+
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# release artifacts (published on the Releases page instead)
+*.apk
+*.aab
+*.zip
+installer/apk/
+installer/platform-tools/
+installer/samsung-pay-removed.txt
+
+# OS
+.DS_Store
+Thumbs.db

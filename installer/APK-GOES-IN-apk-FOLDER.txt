@@ -1,0 +1,2 @@
+Put the APKs here as apk/rotate-screen.apk and apk/compass.apk
+(or just download the ready-made zip from the Releases page).
