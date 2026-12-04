@@ -1,5 +1,5 @@
 * text=auto
-*.bat text eol=crlf
+*.bat -text
 *.txt text eol=crlf
 *.sh  text eol=lf
 *.png binary

@@ -24,35 +24,54 @@ Plus an optional **Compass** app with a tile.
 
 Languages: English by default. Watches set to Vietnamese show Vietnamese labels.
 
-## Download
+## Install
 
-| File | What |
-|---|---|
-| [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Everything: both APKs + Windows/macOS/Linux installers (recommended) |
-| [rotate-screen-v3.3.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.3.apk) | Rotate Screen only, for manual `adb install` |
-| [compass-v1.9.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.9.apk) | Compass only |
-| [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
+### 1. Prepare the watch
 
-## Install (easy way)
+- *Settings → About watch → Software information*: tap **Software version** 5×
+  to unlock Developer options.
+- *Settings → Developer options*: turn on **ADB debugging** and **Wireless debugging**.
+  The watch and the computer must be on the same Wi-Fi.
+- Keep the *Wireless debugging* screen open. It shows the IP:port, and the first time
+  you'll also need *Pair new device* (IP:port + 6-digit code).
+
+### 2a. Windows 10/11: one-file quick install (easiest)
+
+1. Download **[`quick-install.bat`](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/quick-install.bat)**.
+   If the browser opens it as text, go back and use *right-click → Save link as…*.
+2. Double-click it. If Windows shows *“Windows protected your PC”*, click
+   *More info → Run anyway*.
+3. It downloads the latest package and Google's `adb` into
+   `%LOCALAPPDATA%\GalaxyWatch-RotateScreen`, then asks for:
+   - the pairing IP:port + code (first time only; press Enter to skip later);
+   - the IP:port on the main *Wireless debugging* screen;
+   - the optional steps (Y/N): remove Samsung Pay, install Compass.
+
+### 2b. Any OS: zip package
 
 1. Download **[`GalaxyWatch-RotateScreen.zip`](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip)** and unzip it.
-   It contains both APKs and the installers. No build needed.
+   It contains both APKs and the installers.
 2. Get `adb`:
    - **Windows:** [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
      Unzip it so `platform-tools\adb.exe` sits next to `install.bat`.
    - **macOS:** `brew install android-platform-tools`
    - **Linux:** `sudo apt install adb`
-3. On the watch:
-   - *Settings → About watch → Software information*: tap **Software version** 5×.
-   - *Settings → Developer options*: turn on **ADB debugging** and **Wireless debugging**.
-     The watch and the computer must be on the same Wi-Fi.
-4. Run **`install.bat`** (Windows) or **`bash install.sh`** (macOS/Linux) and follow the prompts:
-   - the first time, pair using *Pair new device* (IP:port + 6-digit code);
-   - type the IP:port shown on the *Wireless debugging* screen;
-   - choose the optional steps (Y/N).
+3. Run **`install.bat`** (Windows) or **`bash install.sh`** (macOS/Linux) and follow the prompts.
 
-   Updating from an older version? Just run the installer again. Your settings are kept.
-5. Turn **Wireless debugging off** when you're done.
+### 3. Finish
+
+- Turn **Wireless debugging off** when you're done, to save battery.
+- Updating from an older version? Run the installer again. Your settings are kept.
+
+### Downloads
+
+| File | What |
+|---|---|
+| [**quick-install.bat**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/quick-install.bat) | Windows one-file installer (downloads everything itself) |
+| [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Both APKs + Windows/macOS/Linux installers |
+| [rotate-screen-v3.3.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.3.apk) | Rotate Screen only, for manual `adb install` |
+| [compass-v1.9.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.9.apk) | Compass only |
+| [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
 
 ### Optional: remove Samsung Pay
 
@@ -63,6 +82,7 @@ Pay closes again. Removing Samsung Pay makes the rotation instant.
 - The installer removes it **for your user only**
   (`pm uninstall -k --user 0`). The system copy stays on the watch.
 - To undo, run `restore-samsung-pay.bat` / `restore-samsung-pay.sh`
+  (with the quick installer it's in `%LOCALAPPDATA%\GalaxyWatch-RotateScreen\GalaxyWatch-RotateScreen`)
   (`cmd package install-existing`).
 - **Google Wallet is not touched.** If you pay with Samsung Pay on the watch, skip this step.
 
