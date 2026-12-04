@@ -4,15 +4,14 @@ Rotates the watch screen 90 degrees - handy when the watch is on your wrist
 while driving and you want to read Google Maps the right way up.
 
 What's inside
-  apk/rotate-screen.apk     Rotate Screen app + tiles (v3.2)   - required
-  apk/compass.apk           Compass app + tile (v1.8)          - optional
+  apk/rotate-screen.apk     Rotate Screen app + tiles (v3.3)   - required
+  apk/compass.apk           Compass app + tile (v1.9)          - optional
   install.bat               Installer for Windows
   install.sh                Installer for macOS / Linux
   restore-samsung-pay.*     Puts Samsung Pay back if you removed it
 
 Tested on: Galaxy Watch4 Classic (Wear OS 3 or newer needed).
-Note: the app names on the watch are in Vietnamese:
-  "Xoay man hinh" = Rotate Screen      "La ban" = Compass
+Languages: English by default; Vietnamese on watches set to Vietnamese.
 
 
 1. GET ADB (one time)
@@ -52,11 +51,11 @@ It asks for:
 - HOLD the bottom button ~0.5 s  -> rotate 90 deg (short vibration).
   Hold again                     -> back to normal.
   A short press is still "Back" as usual.
-- Or add a tile: swipe left from the watch face > "+" > "Xoay man hinh"
-  (normal, small and large tile sizes available). Tap the tile to toggle.
-- While rotated, the screen stays on (Always-On Display can't rotate).
-  It turns itself back to normal after 30 minutes so the battery won't drain
-  if you forget.
+- Or add a tile: swipe left from the watch face > "+" > "Rotate Screen"
+  (normal, small and large sizes available). Tap the tile to toggle.
+- While rotated, the screen is kept on (Always-On Display can't rotate).
+  After 30 minutes it is allowed to turn off again, so a forgotten rotation
+  won't keep the display on forever.
 - When finished installing, turn OFF Wireless debugging to save battery.
 
 
@@ -83,8 +82,9 @@ TROUBLESHOOTING
     Run:  adb disconnect   then run the installer again.
 Holding the button does nothing
     Settings > Accessibility: find the installed service
-    "Xoay bang nut duoi" and turn it ON (or just run the installer again).
+    "Rotate with bottom button" and turn it ON (or just run the installer again).
 Tile shows a "no permission" picture
     Run the installer again (it re-grants the permission).
 
-Uninstall: on the watch, Settings > Apps > Xoay man hinh / La ban > Uninstall.
+Updating: just run the installer again - settings are kept.
+Uninstall: on the watch, Settings > Apps > Rotate Screen / Compass > Uninstall.

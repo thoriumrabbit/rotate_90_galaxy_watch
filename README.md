@@ -11,27 +11,26 @@ Plus an optional **Compass** app with a tile.
 
 ## Features
 
-**Rotate Screen** (`com.hung.rotatetile`)
+**Rotate Screen** (`com.hung.rotatetile`, v3.3)
 - **Hold the bottom button ~0.5 s** → rotate 90° (short vibration). Hold again → back to normal.
   A short press is still *Back*.
-- **Tiles** in three sizes (normal / small / large). Tap to toggle.
-- While rotated, the screen stays on, because Always-On Display is drawn by a
-  separate low-power chip and can't rotate. It returns to normal by itself after
-  **30 minutes**, so a forgotten rotation won't drain the battery.
+- **Tiles** in three sizes: *Rotate Screen*, *Rotate Screen (small)* and *Rotate Screen (large)*. Tap to toggle.
+- While rotated, the screen is kept on (Always-On Display is drawn by a separate
+  low-power chip and can't rotate). After **30 minutes** the screen is allowed to
+  turn off again, so a forgotten rotation won't keep the display on forever.
 
-**Compass** (`com.hung.compass`, optional)
+**Compass** (`com.hung.compass`, v1.9, optional)
 - A simple compass app and tile.
 
-> The on-watch labels are currently Vietnamese:
-> **“Xoay màn hình”** = Rotate Screen, **“La bàn”** = Compass.
+Languages: English by default. Watches set to Vietnamese show Vietnamese labels.
 
 ## Download
 
 | File | What |
 |---|---|
 | [**GalaxyWatch-RotateScreen.zip**](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/GalaxyWatch-RotateScreen.zip) | Everything: both APKs + Windows/macOS/Linux installers (recommended) |
-| [rotate-screen-v3.2.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.2.apk) | Rotate Screen only, for manual `adb install` |
-| [compass-v1.8.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.8.apk) | Compass only |
+| [rotate-screen-v3.3.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/rotate-screen-v3.3.apk) | Rotate Screen only, for manual `adb install` |
+| [compass-v1.9.apk](https://github.com/thoriumrabbit/rotate_90_galaxy_watch/raw/main/download/compass-v1.9.apk) | Compass only |
 | [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the downloads |
 
 ## Install (easy way)
@@ -51,6 +50,8 @@ Plus an optional **Compass** app with a tile.
    - the first time, pair using *Pair new device* (IP:port + 6-digit code);
    - type the IP:port shown on the *Wireless debugging* screen;
    - choose the optional steps (Y/N).
+
+   Updating from an older version? Just run the installer again. Your settings are kept.
 5. Turn **Wireless debugging off** when you're done.
 
 ### Optional: remove Samsung Pay
@@ -88,7 +89,7 @@ The installer scripts handle that for you.
 | What | Why |
 |---|---|
 | `WRITE_SETTINGS` | To change the system screen-rotation setting (`user_rotation`). |
-| Accessibility service *“Xoay bằng nút dưới”* | **Only** to see the long-press of the bottom button (`KEYCODE_STEM_PRIMARY`) and to notice when Samsung Pay opens, so it can close it. `canRetrieveWindowContent="false"`: it **cannot read anything on your screen**. Window events are limited to the Samsung Pay package. |
+| Accessibility service *“Rotate with bottom button”* | **Only** to see the long-press of the bottom button (`KEYCODE_STEM_PRIMARY`) and to notice when Samsung Pay opens, so it can close it. `canRetrieveWindowContent="false"`: it **cannot read anything on your screen**. Window events are limited to the Samsung Pay package. |
 | `WAKE_LOCK`, `VIBRATE` | Keep the screen on while rotated; haptic feedback. |
 
 No internet permission, no analytics, no data collection. Read the source in
@@ -111,7 +112,7 @@ the official release APK. Uninstall the official app first.
 | `failed to authenticate` / `unauthorized` | Pair again (*Pair new device*). |
 | `connection refused` | Same Wi-Fi? The port changes every time Wireless debugging is switched on. |
 | `more than one device` | Run `adb disconnect`, then try again. |
-| Holding the button does nothing | *Settings → Accessibility*: enable **“Xoay bằng nút dưới”**, or rerun the installer. |
+| Holding the button does nothing | *Settings → Accessibility*: enable **“Rotate with bottom button”**, or rerun the installer. |
 | Tile shows a “no permission” image | Rerun the installer (it re-grants `WRITE_SETTINGS`). |
 
 ## License

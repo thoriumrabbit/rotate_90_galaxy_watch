@@ -9,17 +9,32 @@ android {
         applicationId = "com.hung.compass"
         minSdk = 30
         targetSdk = 34
-        versionCode = 9
+        versionCode = 10
         resourceConfigurations += listOf("vi", "en")
-        versionName = "1.8"
+        versionName = "1.9"
     }
+    // Official releases are signed with the author's key (keystore/release.keystore),
+    // which is NOT in this repo. Without it, Gradle falls back to your local debug key,
+    // so your build works but can't be installed over the official APK (uninstall first).
+    val releaseKey = rootProject.file("keystore/release.keystore")
+    signingConfigs {
+        getByName("debug") {
+            if (releaseKey.exists()) {
+                storeFile = releaseKey
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
             // Shrink: R8 removes unused code and resources
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the local debug key (author builds use his own ~/.android/debug.keystore)
+            // Signed with the key above (see note) so updates install over older versions
             signingConfig = signingConfigs.getByName("debug")
         }
     }

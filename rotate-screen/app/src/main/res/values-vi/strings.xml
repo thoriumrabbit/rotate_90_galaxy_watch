@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Xoay màn hình</string>
+    <string name="tile_small">Xoay màn hình (nhỏ)</string>
+    <string name="tile_large">Xoay màn hình (lớn)</string>
+    <string name="button_service_label">Xoay bằng nút dưới</string>
+    <string name="button_service_desc">Ấn giữ nút dưới để xoay màn hình 90°.</string>
+    <string name="no_permission_toast">Chưa cấp quyền WRITE_SETTINGS qua ADB</string>
+
+    <string name="title_no_permission">THIẾU QUYỀN</string>
+    <string name="title_rotated">ĐANG XOAY 90°</string>
+    <string name="title_normal">BÌNH THƯỜNG</string>
+    <string name="hint_no_permission">Chạy lại bộ cài</string>
+    <string name="hint_rotated">Chạm để quay về</string>
+    <string name="hint_normal">Chạm để xoay</string>
+
+    <string name="status_no_permission">Thiếu quyền</string>
+    <string name="status_rotated">Đang xoay 90°</string>
+    <string name="status_normal">Bình thường</string>
+</resources>

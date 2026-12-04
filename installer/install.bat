@@ -57,7 +57,7 @@ echo Connected.
 echo.
 
 rem ================================================================
-echo [1/3] Installing Rotate Screen ^(shows as "Xoay man hinh" on the watch^)...
+echo [1/3] Installing Rotate Screen...
 adb %DEV% install -r "apk\rotate-screen.apk" || goto :fail
 adb %DEV% shell appops set com.hung.rotatetile WRITE_SETTINGS allow || goto :fail
 
@@ -94,7 +94,7 @@ if not defined FOUND echo       Samsung Pay not found ^(already removed?^)
 echo.
 
 rem ================================================================
-echo [3/3] OPTIONAL - Compass app + tile ^(shows as "La ban"^).
+echo [3/3] OPTIONAL - Compass app + tile.
 choice /c YN /n /m "      Install Compass? [Y/N]: "
 if errorlevel 2 goto :done
 adb %DEV% install -r "apk\compass.apk" || goto :fail
@@ -105,7 +105,7 @@ echo.
 echo ================================================================
 echo  DONE. On the watch:
 echo   - Hold the BOTTOM button ~0.5 s  = rotate 90 deg / rotate back
-echo   - Or add the tile: swipe left on the watch face ^> + ^> "Xoay man hinh"
+echo   - Or add the tile: swipe left on the watch face ^> + ^> "Rotate Screen"
 echo   - Turn OFF Wireless debugging now to save battery
 echo ================================================================
 pause

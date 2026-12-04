@@ -24,15 +24,15 @@ private const val BG_NOPERM = "bg_noperm"
 private const val RES_VERSION = "5"
 
 private const val WHITE = 0xFFFFFFFF.toInt()
-private const val WHITE_SOFT = 0xE6FFFFFF.toInt()   // chữ phụ
-private const val BUTTON_BG = 0x40FFFFFF            // nút trắng trong suốt trên nền gradient
+private const val WHITE_SOFT = 0xE6FFFFFF.toInt()   // secondary text
+private const val BUTTON_BG = 0x40FFFFFF            // translucent white button on the gradient
 
-/** Kích thước cho từng loại tile. */
+/** Sizes for each tile type. */
 data class TileStyle(
-    val buttonDp: Float,   // đường kính nút tròn
-    val iconRatio: Float,  // icon / nút
-    val titleSp: Float,    // chữ trạng thái
-    val hintSp: Float,     // chữ hướng dẫn
+    val buttonDp: Float,   // round button diameter
+    val iconRatio: Float,  // icon / button
+    val titleSp: Float,    // status text
+    val hintSp: Float,     // hint text
     val gapDp: Float,
 )
 
@@ -40,10 +40,10 @@ private enum class State { NORMAL, ROTATED, NO_PERMISSION }
 
 open class RotateTileService : TileService() {
 
-    /** true = tile nửa màn hình (2x1) của One UI 8 Watch */
+    /** true = half-screen (2x1) tile on One UI 8 Watch */
     protected open val half: Boolean = false
 
-    /** Hình nền: "" = toàn màn hình (màn tròn tự cắt), "_half" = viên thuốc, "_square" = vuông bo góc */
+    /** Background: "" = full screen (clipped by the round display), "_half" = pill, "_square" = rounded square */
     protected open val bgShape: String = ""
 
     protected open val style = TileStyle(
@@ -53,7 +53,7 @@ open class RotateTileService : TileService() {
     override fun onTileRequest(
         requestParams: RequestBuilders.TileRequest
     ): ListenableFuture<TileBuilders.Tile> {
-        // Chạm vào tile -> hệ thống gọi lại hàm này với lastClickableId = CLICK_ID.
+        // Tapping the tile -> the system calls this again with lastClickableId = CLICK_ID.
         if (requestParams.currentState.lastClickableId == CLICK_ID) {
             Rotation.toggle(this)
         }
@@ -103,7 +103,7 @@ open class RotateTileService : TileService() {
             )
             .build()
 
-    // ---------------------------------------------------------------- trạng thái
+    // ---------------------------------------------------------------- state
 
     private fun state(): State = when {
         !Rotation.canWrite(this) -> State.NO_PERMISSION
@@ -117,8 +117,8 @@ open class RotateTileService : TileService() {
         State.NO_PERMISSION -> BG_NOPERM
     }
 
-    // Chạm -> mở thẳng ToggleActivity (màn hình ẩn) để xoay NGAY,
-    // không phải chờ hệ thống gọi lại tile như LoadAction (gây lag).
+    // Tap -> launch ToggleActivity (invisible) to rotate IMMEDIATELY,
+    // instead of waiting for the system to re-request the tile like LoadAction (laggy).
     private fun clickable() = ModifiersBuilders.Clickable.Builder()
         .setId(CLICK_ID)
         .setOnClick(
@@ -132,7 +132,7 @@ open class RotateTileService : TileService() {
         )
         .build()
 
-    /** Nền gradient phủ kín + nội dung ở trên. Chạm vào đâu cũng được. */
+    /** Full-bleed gradient background + content on top. The whole tile is tappable. */
     private fun withGradient(
         s: State,
         content: LayoutElementBuilders.LayoutElement,
@@ -190,20 +190,20 @@ open class RotateTileService : TileService() {
             )
             .build()
 
-    // ---------------------------------------------------------------- bố cục
+    // ---------------------------------------------------------------- layout
 
-    /** Tile toàn màn hình / 2x2: trạng thái - nút tròn lớn - hướng dẫn. */
+    /** Full-screen / 2x2 tile: status - big round button - hint. */
     private fun fullLayout(): LayoutElementBuilders.LayoutElement {
         val s = state()
         val title = when (s) {
-            State.NO_PERMISSION -> "THIẾU QUYỀN"
-            State.ROTATED -> "ĐANG XOAY 90°"
-            State.NORMAL -> "BÌNH THƯỜNG"
+            State.NO_PERMISSION -> getString(R.string.title_no_permission)
+            State.ROTATED -> getString(R.string.title_rotated)
+            State.NORMAL -> getString(R.string.title_normal)
         }
         val hint = when (s) {
-            State.NO_PERMISSION -> "Chạy lại cai-dat.bat"
-            State.ROTATED -> "Chạm để quay về"
-            State.NORMAL -> "Chạm để xoay"
+            State.NO_PERMISSION -> getString(R.string.hint_no_permission)
+            State.ROTATED -> getString(R.string.hint_rotated)
+            State.NORMAL -> getString(R.string.hint_normal)
         }
         val column = LayoutElementBuilders.Column.Builder()
             .addContent(text(title, style.titleSp, WHITE, bold = true))
@@ -215,17 +215,17 @@ open class RotateTileService : TileService() {
         return withGradient(s, column)
     }
 
-    /** Tile nửa màn hình (2x1): [nút]  Xoay màn hình / trạng thái */
+    /** Half-screen (2x1) tile: [button]  app name / status */
     private fun halfLayout(): LayoutElementBuilders.LayoutElement {
         val s = state()
         val status = when (s) {
-            State.NO_PERMISSION -> "Thiếu quyền"
-            State.ROTATED -> "Đang xoay 90°"
-            State.NORMAL -> "Bình thường"
+            State.NO_PERMISSION -> getString(R.string.status_no_permission)
+            State.ROTATED -> getString(R.string.status_rotated)
+            State.NORMAL -> getString(R.string.status_normal)
         }
         val texts = LayoutElementBuilders.Column.Builder()
             .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_START)
-            .addContent(text("Xoay màn hình", 14f, WHITE, bold = true, maxLines = 2))
+            .addContent(text(getString(R.string.app_name), 14f, WHITE, bold = true, maxLines = 2))
             .addContent(text(status, 13f, WHITE_SOFT, bold = false))
             .build()
         val row = LayoutElementBuilders.Row.Builder()
@@ -260,13 +260,13 @@ open class RotateTileService : TileService() {
             .build()
 }
 
-/** Tile nửa màn hình (2x1) cho One UI 8 Watch. */
+/** Half-screen (2x1) tile for One UI 8 Watch. */
 class RotateTileHalfService : RotateTileService() {
     override val half: Boolean = true
     override val bgShape: String = "_half"
 }
 
-/** Tile lớn kiểu Samsung (2x2) cho One UI 8 Watch - ghép nhóm được. */
+/** Large Samsung-style (2x2) tile for One UI 8 Watch - can be grouped. */
 class RotateTileSquareService : RotateTileService() {
     override val bgShape: String = "_square"
     override val style = TileStyle(
@@ -274,7 +274,7 @@ class RotateTileSquareService : RotateTileService() {
     )
 }
 
-/** Làm mới mọi tile của app (gọi sau mỗi lần xoay, dù xoay bằng cách nào). */
+/** Refresh all of the app's tiles (called after every rotation, however it was triggered). */
 fun refreshAllTiles(ctx: Context) {
     val u = TileService.getUpdater(ctx)
     listOf(

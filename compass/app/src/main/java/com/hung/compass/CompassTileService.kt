@@ -18,9 +18,9 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 
 /**
- * Tile La bàn. Tile của app ngoài KHÔNG cập nhật theo cảm biến liên tục được,
- * nên tile đọc hướng mỗi lần bạn vuốt tới, rồi đặt N/E/S/W đúng vị trí quanh viền.
- * Chạm để mở app La bàn (quay trực tiếp).
+ * Compass tile. Third-party tiles can NOT update continuously from sensors,
+ * so the tile reads the heading each time you swipe to it and places N/E/S/W around the edge.
+ * Tap to open the Compass app (live).
  */
 class CompassTileService : TileService() {
 
@@ -63,7 +63,7 @@ class CompassTileService : TileService() {
             .setWidth(expand()).setHeight(expand())
             .setModifiers(ModifiersBuilders.Modifiers.Builder().setClickable(click).build())
 
-        // vòng nền mờ
+        // faint background ring
         root.addContent(
             LayoutElementBuilders.Arc.Builder()
                 .addContent(
@@ -72,7 +72,7 @@ class CompassTileService : TileService() {
                         .setColor(argb(0xFF0E1622.toInt())).build()
                 ).build()
         )
-        // N / E / S / W đặt đúng hướng quanh viền
+        // N / E / S / W placed at their real directions around the edge
         val marks = listOf(0f to "N", 90f to "E", 180f to "S", 270f to "W")
         for ((deg, s) in marks) {
             val color = when (s) { "N" -> 0xFFFF3D2E.toInt(); "S" -> 0xFF29B6F6.toInt(); else -> 0xFFFFFFFF.toInt() }
@@ -86,7 +86,7 @@ class CompassTileService : TileService() {
                     ).build()
             )
         }
-        // vạch cam cố định ở đỉnh = hướng đang nhìn
+        // fixed orange mark at the top = direction you're facing
         root.addContent(
             LayoutElementBuilders.Arc.Builder()
                 .setAnchorAngle(degrees(0f))
@@ -97,13 +97,13 @@ class CompassTileService : TileService() {
                         .setColor(argb(0xAAFF6D2D.toInt())).build()
                 ).build()
         )
-        // giữa: hướng + số độ
+        // centre: direction + degrees
         root.addContent(
             LayoutElementBuilders.Column.Builder()
                 .addContent(text(if (az.isNaN()) "" else Heading.label(az), 22f, 0xFFFFFFFF.toInt(), false))
                 .addContent(text(Heading.text(az), 44f, 0xFFFFFFFF.toInt(), true))
                 .addContent(LayoutElementBuilders.Spacer.Builder().setHeight(dp(4f)).build())
-                .addContent(text("Chạm để mở", 13f, 0xFFBDBDBD.toInt(), false))
+                .addContent(text(getString(R.string.tap_to_open), 13f, 0xFFBDBDBD.toInt(), false))
                 .build()
         )
         return root.build()

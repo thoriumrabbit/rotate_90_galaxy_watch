@@ -9,15 +9,15 @@ import android.view.Surface
 
 object Rotation {
     /**
-     * Hướng khi "đã xoay". Tương đương `settings put system user_rotation 1`.
-     * Nếu bị xoay ngược chiều mong muốn, đổi thành Surface.ROTATION_270 (= 3).
+     * Orientation when "rotated". Same as `settings put system user_rotation 1`.
+     * If it turns the wrong way for you, change this to Surface.ROTATION_270 (= 3).
      */
     private const val ROTATED = Surface.ROTATION_90
 
     /**
-     * Màn hình chờ (AOD) do bộ xử lý phụ vẽ nên KHÔNG xoay theo được.
-     * Vì vậy khi đang xoay, app giữ màn hình sáng (không vào AOD) tối đa chừng này,
-     * rồi tự trả lại bình thường để khỏi hết pin nếu quên.
+     * Always-On Display is drawn by a separate low-power processor and can NOT rotate.
+     * So while rotated, the app keeps the screen on (no AOD) for at most this long,
+     * then lets it turn off again so a forgotten rotation doesn't drain the battery.
      */
     private const val KEEP_ON_MS = 30 * 60 * 1000L
 
@@ -33,7 +33,7 @@ object Rotation {
         Settings.System.getInt(ctx.contentResolver, Settings.System.USER_ROTATION, Surface.ROTATION_0) !=
             Surface.ROTATION_0
 
-    /** Đổi trạng thái; trả về false nếu chưa được cấp quyền WRITE_SETTINGS. */
+    /** Toggle rotation; returns false if WRITE_SETTINGS hasn't been granted. */
     fun toggle(ctx: Context): Boolean {
         if (!canWrite(ctx)) return false
         val app = ctx.applicationContext
@@ -46,14 +46,14 @@ object Rotation {
         return true
     }
 
-    // ------------------------------------------------------------ giữ màn hình sáng
+    // ------------------------------------------------------------ keep screen on
 
     @SuppressLint("WakelockTimeout")
     @Suppress("DEPRECATION")
     private fun keepScreenOn(ctx: Context) {
         val cr = ctx.contentResolver
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        // Lưu thời gian tắt màn hình hiện tại (chỉ lưu 1 lần, tránh ghi đè giá trị đã kéo dài)
+        // Save the current screen-off timeout (only once, so the extended value never overwrites it)
         if (!prefs.contains(KEY_SAVED_TIMEOUT)) {
             val cur = Settings.System.getInt(cr, Settings.System.SCREEN_OFF_TIMEOUT, 15_000)
             prefs.edit().putInt(KEY_SAVED_TIMEOUT, cur).apply()
@@ -62,7 +62,7 @@ object Rotation {
             Settings.System.putInt(cr, Settings.System.SCREEN_OFF_TIMEOUT, KEEP_ON_MS.toInt())
         }.onFailure { Log.w(TAG, "set timeout failed", it) }
 
-        // Khoá màn hình sáng (dự phòng nếu đồng hồ giới hạn thời gian tắt màn hình)
+        // Wake lock as a fallback in case the watch caps the screen-off timeout
         runCatching {
             wakeLock?.let { if (it.isHeld) it.release() }
             val pm = ctx.getSystemService(PowerManager::class.java)

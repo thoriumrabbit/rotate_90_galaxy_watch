@@ -1,5 +1,24 @@
 <resources>
-    <string name="button_service_desc">Ấn giữ nút dưới để xoay màn hình 90°.</string>
+    <string name="app_name">Rotate Screen</string>
+    <string name="tile_small">Rotate Screen (small)</string>
+    <string name="tile_large">Rotate Screen (large)</string>
+    <string name="button_service_label">Rotate with bottom button</string>
+    <string name="button_service_desc">Hold the bottom button to rotate the screen 90°.</string>
+    <string name="no_permission_toast">WRITE_SETTINGS not granted yet – run the installer (adb)</string>
+
+    <!-- tile: full / 2x2 -->
+    <string name="title_no_permission">NO PERMISSION</string>
+    <string name="title_rotated">ROTATED 90°</string>
+    <string name="title_normal">NORMAL</string>
+    <string name="hint_no_permission">Run the installer again</string>
+    <string name="hint_rotated">Tap to rotate back</string>
+    <string name="hint_normal">Tap to rotate</string>
+
+    <!-- tile: 2x1 -->
+    <string name="status_no_permission">No permission</string>
+    <string name="status_rotated">Rotated 90°</string>
+    <string name="status_normal">Normal</string>
+
     <string name="cat_tools">Tools</string>
     <string name="cat_basic">Basic</string>
 </resources>

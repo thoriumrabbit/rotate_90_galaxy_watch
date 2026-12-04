@@ -23,9 +23,10 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * La bàn kiểu Samsung: vòng số xoay ở rìa ngoài, 1 kim cam cố định chỉ hướng đang nhìn,
- * số độ ở giữa. Chế độ độ nghiêng: bọt thuỷ + vòng đích + 2 giá trị có dấu. Luôn đúng kể cả khi màn hình đang xoay 90°.
- * Chạm vào giữa để chuyển giữa "La bàn" và "Độ nghiêng".
+ * Samsung-style compass: rotating dial on the outer ring, one fixed orange needle for the
+ * direction you're facing, degrees in the middle. Incline mode: bubble level + target ring +
+ * two signed values. Stays correct even while the screen is rotated 90°.
+ * Tap the centre to switch between "Compass" and "Incline".
  */
 class CompassActivity : Activity(), SensorEventListener {
 
@@ -111,7 +112,7 @@ class CompassActivity : Activity(), SensorEventListener {
             color = Color.WHITE; style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
         }
 
-        /** Mũi tên 2 đầu vẽ bằng nét (không dùng ký tự, khỏi lệ thuộc font). */
+        /** Double-headed arrow drawn with strokes (no glyphs, so it doesn't depend on the font). */
         private fun drawArrow(c: Canvas, x1: Float, y1: Float, x2: Float, y2: Float, head: Float) {
             arrowPaint.strokeWidth = head * 0.42f
             val ang = kotlin.math.atan2(y2 - y1, x2 - x1)
@@ -134,7 +135,7 @@ class CompassActivity : Activity(), SensorEventListener {
             val ringInner = R * 0.70f
             val h = if (az.isNaN()) 0f else az
 
-            // ---- vòng số (xoay ngược hướng đang nhìn) ----
+            // ---- dial (rotates opposite to the heading) ----
             c.drawCircle(cx, cy, ringOuter, ringBg)
             c.save()
             c.rotate(-h, cx, cy)
@@ -160,25 +161,25 @@ class CompassActivity : Activity(), SensorEventListener {
             }
             c.restore()
 
-            // ---- đĩa xám giữa (bọt thuỷ) ----
+            // ---- grey centre disc (bubble level) ----
             disc.shader = RadialGradient(cx, cy, ringInner, 0xFF5E6672.toInt(), 0xFF3A414B.toInt(), Shader.TileMode.CLAMP)
             c.drawCircle(cx, cy, ringInner, disc)
 
             if (!showIncline) {
-                // ---- La bàn: 1 kim cam CỐ ĐỊNH ở đỉnh = hướng đồng hồ đang chỉ ----
+                // ---- Compass: one FIXED orange needle at the top = direction the watch is facing ----
                 val tip = cy - ringInner + R * 0.01f
                 c.drawPath(Path().apply {
                     moveTo(cx, tip); lineTo(cx - R * 0.05f, tip + R * 0.17f); lineTo(cx, tip + R * 0.135f)
                     lineTo(cx + R * 0.05f, tip + R * 0.17f); close()
                 }, orange)
-                // hình tròn tối ở giữa: hướng + số độ
+                // dark centre circle: direction + degrees
                 c.drawCircle(cx, cy, R * 0.30f, centerBg)
                 mid.textSize = R * 0.11f
                 c.drawText(if (az.isNaN()) "" else Heading.label(az), cx, cy - R * 0.06f, mid)
                 big.textSize = R * 0.2f
                 c.drawText(Heading.text(az), cx, cy + R * 0.14f, big)
             } else {
-                // ---- Độ nghiêng: vòng đích ở tâm, 2 giá trị đứng yên (có dấu +/-) ----
+                // ---- Incline: target ring in the centre, two fixed values (signed +/-) ----
                 val level = abs(pitch) < 2f && abs(roll) < 2f
                 val maxOff = ringInner * 0.78f
                 var bx = (roll / 30f) * maxOff
@@ -196,22 +197,22 @@ class CompassActivity : Activity(), SensorEventListener {
                 fun sv(v: Float) = "%+d°".format(v.roundToInt())
                 val fm = valTxt.fontMetrics
                 val capH = -fm.ascent * 0.72f
-                // nền cùng màu đĩa sau mỗi giá trị: đường tròn không cắt qua chữ
+                // disc-coloured backing behind each value so the ring doesn't cross the text
                 fun backing(l: Float, t: Float, r: Float, b: Float) =
                     c.drawRoundRect(l, t, r, b, R * 0.04f, R * 0.04f, disc)
-                val aw = R * 0.075f   // chiều dài mũi tên
+                val aw = R * 0.075f   // arrow length
                 val head = R * 0.03f
-                // trên: nghiêng trước/sau  [↕ +5°]
+                // top: forward/back tilt  [up-down arrow +5°]
                 val topTxt = sv(pitch)
                 val tw = valTxt.measureText(topTxt)
                 val gap = R * 0.025f
                 val groupW = head * 2 + gap + tw
-                val gy = cy - ringInner * 0.79f            // giữa vòng tròn và mép đĩa
+                val gy = cy - ringInner * 0.79f            // between the ring and the edge of the disc
                 val gx = cx - groupW / 2
                 backing(gx - R * 0.025f, gy - aw / 2 - R * 0.02f, gx + groupW + R * 0.025f, gy + aw / 2 + R * 0.02f)
                 drawArrow(c, gx + head, gy - aw / 2, gx + head, gy + aw / 2, head)
                 c.drawText(topTxt, gx + head * 2 + gap + tw / 2, gy + capH / 2, valTxt)
-                // phải: nghiêng trái/phải  [↔ ở trên, số ở dưới]
+                // right: left/right tilt  [left-right arrow above, value below]
                 val rTxt = sv(roll)
                 val rw = valTxt.measureText(rTxt)
                 val rx = cx + ringInner * 0.76f
@@ -224,10 +225,10 @@ class CompassActivity : Activity(), SensorEventListener {
                 if (level) {
                     mid.textSize = R * 0.07f
                     mid.color = 0xFF7CFC9A.toInt()
-                    c.drawText("CÂN BẰNG", cx, cy + ringInner * 0.45f, mid)
+                    c.drawText(context.getString(com.hung.compass.R.string.level), cx, cy + ringInner * 0.45f, mid)
                     mid.color = Color.WHITE
                 }
-                // bọt thuỷ: chỉ hiện ở chế độ này
+                // bubble: only shown in this mode
                 bubble.alpha = 255
                 bubble.color = if (level) 0xFF7CFC9A.toInt() else 0xFFFFD54F.toInt()
                 c.drawCircle(cx + bx, cy + by, R * 0.068f, bubbleEdge)
@@ -236,7 +237,7 @@ class CompassActivity : Activity(), SensorEventListener {
 
             if (lowAccuracy) {
                 warn.textSize = R * 0.065f
-                c.drawText("Cần hiệu chỉnh: vẽ số 8", cx, cy + ringInner * 0.82f, warn)
+                c.drawText(context.getString(com.hung.compass.R.string.calibrate), cx, cy + ringInner * 0.82f, warn)
             }
         }
     }

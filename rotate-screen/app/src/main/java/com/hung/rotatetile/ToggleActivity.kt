@@ -8,10 +8,10 @@ class ToggleActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!Rotation.toggle(this)) {
-            Toast.makeText(this, "Chưa cấp quyền WRITE_SETTINGS qua ADB", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.no_permission_toast, Toast.LENGTH_LONG).show()
         }
         finish()
         @Suppress("DEPRECATION")
-        overridePendingTransition(0, 0) // không hiệu ứng -> phản hồi tức thì
+        overridePendingTransition(0, 0) // no animation -> instant response
     }
 }

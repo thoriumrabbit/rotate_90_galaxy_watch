@@ -12,22 +12,22 @@ import android.view.Surface
 import kotlin.math.roundToInt
 
 /**
- * Tính hướng la bàn + độ nghiêng THEO MÀN HÌNH (có bù hướng xoay),
- * không theo thân đồng hồ. Vì vậy vẫn đúng khi app "Xoay màn hình" xoay 90°.
+ * Computes compass heading + incline RELATIVE TO THE SCREEN (compensating for rotation),
+ * not the watch body, so it stays correct while Rotate Screen has turned the display 90°.
  */
 object Heading {
 
     data class Reading(
-        val azimuth: Float, // 0..360, 0 = Bắc, hướng "lên" của màn hình
-        val pitch: Float,   // độ, nghiêng trước/sau theo màn hình
-        val roll: Float,    // độ, nghiêng trái/phải theo màn hình
+        val azimuth: Float, // 0..360, 0 = north, the screen's "up" direction
+        val pitch: Float,   // degrees, forward/back tilt relative to the screen
+        val roll: Float,    // degrees, left/right tilt relative to the screen
     )
 
     private val rot = FloatArray(9)
     private val remapped = FloatArray(9)
     private val orient = FloatArray(3)
 
-    /** Hướng màn hình theo cài đặt user_rotation (app Xoay màn hình ghi vào đây). */
+    /** Screen orientation from the user_rotation setting (written by Rotate Screen). */
     fun displayRotation(ctx: Context): Int =
         Settings.System.getInt(ctx.contentResolver, Settings.System.USER_ROTATION, Surface.ROTATION_0)
 
@@ -60,7 +60,7 @@ object Heading {
         sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
             ?: sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
 
-    /** Đọc nhanh 1 lần (cho tile / complication). Gọi callback với null nếu hết thời gian. */
+    /** One quick reading (for the tile / complication). Calls back with null on timeout. */
     fun oneShot(ctx: Context, timeoutMs: Long = 900, cb: (Reading?) -> Unit) {
         val app = ctx.applicationContext
         val sm = app.getSystemService(SensorManager::class.java)
@@ -71,7 +71,7 @@ object Heading {
         var n = 0
         val l = object : SensorEventListener {
             override fun onSensorChanged(e: SensorEvent) {
-                if (done || ++n < 4) return // bỏ vài mẫu đầu cho ổn định
+                if (done || ++n < 4) return // skip the first few samples so the reading settles
                 done = true
                 sm.unregisterListener(this)
                 cb(compute(e.values, displayRotation(app)))

@@ -5,25 +5,25 @@
     <uses-feature android:name="android.hardware.type.watch" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Cấp một lần qua ADB: adb shell appops set com.hung.rotatetile WRITE_SETTINGS allow -->
+    <!-- Granted once over ADB: adb shell appops set com.hung.rotatetile WRITE_SETTINGS allow -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Xoay màn hình">
+        android:label="@string/app_name">
 
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
 
-        <!-- Tile: vuốt ngang từ mặt đồng hồ -->
+        <!-- Tile: swipe sideways from the watch face -->
         <service
             android:name=".RotateTileService"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Xoay màn hình"
+            android:label="@string/app_name"
             android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
             <intent-filter>
                 <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
@@ -33,12 +33,12 @@
                 android:resource="@drawable/tile_preview" />
         </service>
 
-        <!-- Tile nửa màn hình (2x1) - khai báo giống app Samsung trên One UI 8 Watch -->
+        <!-- Half-screen tile (2x1), declared like Samsung's own tiles on One UI 8 Watch -->
         <service
             android:name=".RotateTileHalfService"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Xoay màn hình (nhỏ)"
+            android:label="@string/tile_small"
             android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
             <intent-filter>
                 <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
@@ -51,12 +51,12 @@
             <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_C" android:resource="@string/cat_basic" />
         </service>
 
-        <!-- Tile lớn kiểu Samsung (2x2) -->
+        <!-- Large Samsung-style tile (2x2) -->
         <service
             android:name=".RotateTileSquareService"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Xoay màn hình (lớn)"
+            android:label="@string/tile_large"
             android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
             <intent-filter>
                 <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
@@ -69,10 +69,10 @@
             <meta-data android:name="com.samsung.android.wearable.tiles.category.CATEGORY_C" android:resource="@string/cat_basic" />
         </service>
 
-        <!-- Icon app: mở là toggle rồi tự đóng (gán được cho nhấn đúp phím Home) -->
+        <!-- Launcher icon: toggles and closes immediately (can be assigned to double-press Home) -->
         <activity
             android:name=".ToggleActivity"
-            android:label="Xoay màn hình"
+            android:label="@string/app_name"
             android:icon="@mipmap/ic_launcher"
             android:exported="true"
             android:excludeFromRecents="true"
@@ -82,11 +82,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- Ấn giữ nút dưới -> xoay -->
+        <!-- Hold the bottom button -> rotate -->
         <service
             android:name=".ButtonService"
             android:exported="false"
-            android:label="Xoay bằng nút dưới"
+            android:label="@string/button_service_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />

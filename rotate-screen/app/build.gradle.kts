@@ -9,14 +9,14 @@ android {
         applicationId = "com.hung.rotatetile"
         minSdk = 30
         targetSdk = 34
-        versionCode = 19
+        versionCode = 20
         resourceConfigurations += listOf("vi", "en")
-        versionName = "3.2"
+        versionName = "3.3"
     }
-    // Official releases are signed with the author's own key (keystore/xoay-man-hinh.keystore),
+    // Official releases are signed with the author's key (keystore/release.keystore),
     // which is NOT in this repo. Without it, Gradle falls back to your local debug key,
-    // so your build works but cannot be installed over the official APK (uninstall first).
-    val releaseKey = rootProject.file("keystore/xoay-man-hinh.keystore")
+    // so your build works but can't be installed over the official APK (uninstall first).
+    val releaseKey = rootProject.file("keystore/release.keystore")
     signingConfigs {
         getByName("debug") {
             if (releaseKey.exists()) {

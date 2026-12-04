@@ -34,7 +34,7 @@ adb connect "$IP"
 adb -s "$IP" get-state >/dev/null 2>&1 || fail "connect (same Wi-Fi? correct port? try pairing)"
 A=(adb -s "$IP")
 
-echo; echo "[1/3] Installing Rotate Screen (shows as \"Xoay man hinh\")..."
+echo; echo "[1/3] Installing Rotate Screen..."
 "${A[@]}" install -r apk/rotate-screen.apk || fail "install rotate-screen.apk"
 "${A[@]}" shell appops set com.hung.rotatetile WRITE_SETTINGS allow || fail "grant WRITE_SETTINGS"
 SVC="com.hung.rotatetile/com.hung.rotatetile.ButtonService"
@@ -58,7 +58,7 @@ if ask_yn "      Remove Samsung Pay?"; then
   done
 fi
 
-echo; echo "[3/3] OPTIONAL - Compass app + tile (shows as \"La ban\")."
+echo; echo "[3/3] OPTIONAL - Compass app + tile."
 if ask_yn "      Install Compass?"; then
   "${A[@]}" install -r apk/compass.apk || fail "install compass.apk"
   echo "      OK"
@@ -69,7 +69,7 @@ cat <<'EOF'
 ================================================================
  DONE. On the watch:
   - Hold the BOTTOM button ~0.5 s  = rotate 90 deg / rotate back
-  - Or add the tile: swipe left on the watch face > + > "Xoay man hinh"
+  - Or add the tile: swipe left on the watch face > + > "Rotate Screen"
   - Turn OFF Wireless debugging now to save battery
 ================================================================
 EOF
